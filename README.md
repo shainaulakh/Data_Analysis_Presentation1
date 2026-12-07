@@ -14,11 +14,13 @@
 
 We study daily Capital Bikeshare rentals in Washington, D.C. We compare seasons, group days with similar demand, and test how accurately weather and calendar information can predict rental counts.
 
-The project includes three related analyses:
+Presentation 1 includes the statistical, clustering and regression analyses below. Presentation 2 extends the project to binary classification:
 
 1. **Statistical analysis:** Explore rental distributions and compare Winter and Summer using descriptive statistics and statistical tests.
 2. **K-means clustering:** Identify groups of days with similar temperatures and rental counts, then examine their characteristics and seasonal patterns.
 3. **[Workshop C – Regression](src/Workshop_C/Group_7_Bike_Sharing_Workshop_C.ipynb):** Compare temperature alone, rain alone, and two models that combine weather and calendar information.
+
+4. **[Presentation 2 – Classification](src/Presentation2/Group_7_Bike_Sharing_Classification.ipynb):** Classify high- and low-demand days using Logistic Regression and Gaussian Naïve Bayes.
 
 Each record represents **one day**, not an individual customer or bicycle.
 
@@ -41,6 +43,10 @@ Can K-means clustering identify meaningful groups of daily bike rental demand ba
 ### Workshop C – Regression
 
 How accurately can we predict daily rentals from weather and calendar variables, and does combining predictors improve on temperature or rainfall alone?
+
+### Presentation 2 – Classification
+
+How accurately can weather and calendar variables classify daily Capital Bikeshare rental demand as high or low, and which model performs better: Logistic Regression or Naïve Bayes?
 
 ## Dataset
 
@@ -376,6 +382,20 @@ We trained each model on the same 511 days and tested it on the remaining 220 da
 
 The full model gave the lowest test error. Its test RMSE was **58.5% lower** than temperature alone. Removing 15 predictors increased test RMSE by only **25.79 rentals per day**, so the smaller model came close with fewer inputs.
 
+## Presentation 2 – Binary Classification
+
+[Open the classification notebook](src/Presentation2/Group_7_Bike_Sharing_Classification.ipynb).
+
+Both classifiers use the same 731 historical days and a 70/30 split (511 training, 220 testing; random state 42). The training median of 4,586 rentals defines low demand (class 0, below 4,586) and high demand (class 1, at least 4,586). The target rental count, its components, date and record identifier are excluded from the predictors. Training-only correlation analysis removes redundant numerical features; categorical encoding and numerical scaling are fitted on training records and applied to testing records. Both models use the same 41 prepared features.
+
+- **Member 1 – Logistic Regression:** preparation, training, evaluation and coefficient interpretation.
+- **Member 2 – Gaussian Naïve Bayes:** input checks, class-conditional distributions and correlations, model fitting, predictions, evaluation, limitations and handover.
+- **Member 3 – Comparative analysis:** compare the shared metrics and errors, justify the preferred classifier and complete the conclusion.
+
+Both models are evaluated with training and testing confusion matrices (class order 0, 1), accuracy, balanced accuracy and F1-score for high demand (class 1). Run the notebook to calculate the Naïve Bayes results; no unverified numeric scores or final model ranking are stated here.
+
+Gaussian Naïve Bayes approximates class-specific feature distributions as Gaussian and assumes conditional independence. Encoded indicators and related weather or calendar variables can violate these assumptions. Estimated probabilities are not validated for calibration. The random historical split does not establish future forecasting performance.
+
 ## Practical Business Insights
 
 ### 1. Investigate Capacity for High-Demand Periods
@@ -409,6 +429,8 @@ These insights suggest opportunities for further analysis rather than automatic 
 - NumPy
 - Matplotlib
 - Matplotlib-Venn
+- Seaborn
+- IPython / ipykernel
 - SciPy
 - Scikit-learn
 - Statsmodels
@@ -420,14 +442,14 @@ These insights suggest opportunities for further analysis rather than automatic 
 2. Open the project in Visual Studio Code or a Jupyter-compatible editor.
 3. Install the required libraries.
 4. Keep the supplied CSV files in the repository’s `data` folder.
-5. Open the statistical, K-means, or Workshop C notebook.
+5. Open the statistical, K-means, Workshop C, or Presentation 2 classification notebook.
 6. Select the correct Python kernel.
 7. Restart the kernel and run all cells from top to bottom.
 
 ### Install Dependencies
 
 ```bash
-python -m pip install pandas numpy matplotlib matplotlib-venn scipy scikit-learn statsmodels jinja2
+python -m pip install pandas numpy matplotlib matplotlib-venn scipy scikit-learn statsmodels jinja2 seaborn ipython ipykernel
 ```
 
 For standalone JupyterLab:
@@ -437,7 +459,7 @@ python -m pip install jupyterlab
 jupyter lab
 ```
 
-If the repository contains a requirements file:
+The requirements file retains the original pinned environment, including additional packages. Use the direct install command above for a smaller notebook environment if the full pinned environment is incompatible with your platform or Python version.
 
 ```bash
 python -m pip install -r requirements.txt
@@ -456,6 +478,10 @@ Searches the current folder and its parent folders for `data/day.csv`. It does n
 **Workshop C notebook**
 
 Searches the current folder and its parents for `data/day.csv` and `data/open_meteo_weather.csv`. Both files are included in the repository.
+
+**Presentation 2 classification notebook**
+
+Searches the current folder and its parents for `data/day.csv` and `data/open_meteo_weather.csv`. Restart the kernel and run all cells to generate the classification results.
 
 ## Troubleshooting
 
@@ -498,7 +524,7 @@ These are proposed improvements unless their implementation is shown in the note
 
 ## Presentation
 
-The statistical and K-means notebooks include five-minute presentation guides. For Workshop C, we present from the submitted regression notebook within the seven-minute limit. The presentations cover:
+The statistical and K-means notebooks include five-minute presentation guides. For Workshop C, we present from the submitted regression notebook within the seven-minute limit. Presentation 2 is also presented from the submitted classification notebook. The presentations cover:
 
 1. Research question and project context
 2. Dataset and preparation
@@ -529,3 +555,4 @@ PROG8431 course materials:
 - Problem Analysis Workshop B – K-Means Clustering
 - Week 7 clustering lecture and demonstration materials
 - Problem Analysis Workshop C – Transformation/Linear Regression
+- Presentation 2 – Classification and Lecture 12 classification demonstration
