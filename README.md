@@ -1,258 +1,571 @@
-﻿# Bike Sharing Demand Analysis
+﻿
+# Capital Bikeshare Demand Analysis and Prediction
 
 ## PROG8431 – Data Analysis, Mathematics, Modeling and Algorithms
 
-## Group 7 – Data Analysis
+**Conestoga College | Group 7**
 
-### Team Members
+![Python](https://img.shields.io/badge/Python-3776AB?logo=python&logoColor=white)
+![Jupyter](https://img.shields.io/badge/Jupyter-F37626?logo=jupyter&logoColor=white)
+![Scikit-learn](https://img.shields.io/badge/Scikit--learn-F7931E?logo=scikit-learn&logoColor=white)
+![Pandas](https://img.shields.io/badge/Pandas-150458?logo=pandas&logoColor=white)
+![Status](https://img.shields.io/badge/Status-Completed-brightgreen)
 
-- Sukhchain Singh – 9111541
-- Preethi – 9125985
-- Arya – 9084843
+---
+
+## Team Members
+
+| Name | Student ID |
+|---|---|
+| Sukhchain Singh | 9111541 |
+| Preethi Vasudevan Nair | 9125985 |
+| Arya Patel | 9084843 |
+
+---
+
+## Table of Contents
+
+- [Project Overview](#project-overview)
+- [Research Questions](#research-questions)
+- [Datasets](#datasets)
+- [Repository Structure](#repository-structure)
+- [Technologies Used](#technologies-used)
+- [Installation and Setup](#installation-and-setup)
+- [Data Preparation](#data-preparation)
+- [Part A – Statistical Analysis](#part-a--statistical-analysis)
+- [Part B – K-Means Clustering](#part-b--k-means-clustering)
+- [Part C – Regression Analysis](#part-c--regression-analysis)
+- [Presentation 2 – Binary Classification](#presentation-2--binary-classification)
+- [Practical Business Insights](#practical-business-insights)
+- [Project Limitations](#project-limitations)
+- [Future Improvements](#future-improvements)
+- [Troubleshooting](#troubleshooting)
+- [Final Conclusion](#final-conclusion)
+- [References](#references)
+
+---
 
 ## Project Overview
 
-We study daily Capital Bikeshare rentals in Washington, D.C. We compare seasons, group days with similar demand, and test how accurately weather and calendar information can predict rental counts.
+This project analyzes daily Capital Bikeshare rental demand in Washington, D.C., using statistical analysis, unsupervised learning and supervised machine learning techniques.
 
-Presentation 1 includes the statistical, clustering and regression analyses below. Presentation 2 extends the project to binary classification:
+The main objective is to understand how temperature, season, weather conditions and calendar variables are associated with daily bike rental demand.
 
-1. **Statistical analysis:** Explore rental distributions and compare Winter and Summer using descriptive statistics and statistical tests.
-2. **K-means clustering:** Identify groups of days with similar temperatures and rental counts, then examine their characteristics and seasonal patterns.
-3. **[Workshop C – Regression](src/Workshop_C/Group_7_Bike_Sharing_Workshop_C.ipynb):** Compare temperature alone, rain alone, and two models that combine weather and calendar information.
+The project is divided into four major components:
 
-4. **[Presentation 2 – Classification](src/Presentation2/Group_7_Bike_Sharing_Classification.ipynb):** Classify high- and low-demand days using Logistic Regression and Gaussian Naïve Bayes.
+| Component | Methodology | Objective |
+|---|---|---|
+| Presentation 1 – Statistical Analysis | Descriptive and inferential statistics | Understand rental distributions and seasonal differences |
+| Workshop B | K-Means Clustering | Identify groups of days with similar rental characteristics |
+| Workshop C | Linear Regression | Predict the total number of daily rentals |
+| Presentation 2 | Binary Classification | Classify daily rental demand as high or low |
 
-Each record represents **one day**, not an individual customer or bicycle.
+The regression and classification components combine the original bike-sharing dataset with additional historical weather information from Open-Meteo.
 
-We evaluate predictions on historical days from 2011–2012. Forecasting a future season would require testing on later dates using weather information available at prediction time.
+Each record represents one day of bike-sharing activity rather than an individual bicycle or customer.
+
+---
 
 ## Research Questions
 
-### Overall Project
+### Overall Research Question
 
 How are temperature and season associated with daily Capital Bikeshare rental demand?
 
 ### Statistical Analysis
 
-How do Winter and Summer differ in their rental distributions, variability and average demand?
+How do Winter and Summer differ in their daily rental distributions, variability and average rental demand?
 
 ### K-Means Clustering
 
-Can K-means clustering identify meaningful groups of daily bike rental demand based on temperature and total rentals, and what can these groups tell us about seasonal rental patterns?
+Can K-Means clustering identify meaningful groups of daily bike rental demand based on temperature and total rentals, and what can these groups tell us about seasonal rental patterns?
 
-### Workshop C – Regression
+### Regression Analysis
 
-How accurately can we predict daily rentals from weather and calendar variables, and does combining predictors improve on temperature or rainfall alone?
+How accurately can daily bike rentals be predicted using weather and calendar variables, and does combining multiple predictors improve performance compared with individual predictors?
 
-### Presentation 2 – Classification
+### Binary Classification
 
-How accurately can weather and calendar variables classify daily Capital Bikeshare rental demand as high or low, and which model performs better: Logistic Regression or Naïve Bayes?
+How accurately can weather and calendar variables classify daily Capital Bikeshare rental demand as high or low, and which model performs better: Logistic Regression or Gaussian Naïve Bayes?
 
-## Dataset
+---
 
-We use the **Bike Sharing Dataset** from the UCI Machine Learning Repository.
+## Datasets
 
-**Source:** Fanaee-T, H. (2013). *Bike Sharing* [Dataset]. UCI Machine Learning Repository.
+### 1. Capital Bikeshare Dataset
 
-**Dataset link:** https://doi.org/10.24432/C5W894
+The original dataset is obtained from the UCI Machine Learning Repository.
 
-The `day.csv` dataset contains **731 daily records from 2011 to 2012**, with 16 original columns.
+- Dataset: Bike Sharing Dataset
+- File: `day.csv`
+- Total records: 731
+- Original columns: 16
+- Time period: January 2011 to December 2012
+- Location: Washington, D.C., United States
 
-Important variables include:
+Dataset source:
+
+https://doi.org/10.24432/C5W894
+
+### Important Dataset Variables
 
 | Variable | Description |
 |---|---|
+| `instant` | Record identifier |
 | `dteday` | Date |
-| `cnt` | Total daily bike rentals |
+| `season` | Season category |
+| `yr` | Year indicator |
+| `mnth` | Month |
+| `holiday` | Holiday indicator |
+| `weekday` | Day of the week |
+| `workingday` | Working-day indicator |
+| `weathersit` | Weather condition category |
 | `temp` | Normalized temperature |
 | `atemp` | Normalized apparent temperature |
 | `hum` | Normalized humidity |
 | `windspeed` | Normalized wind speed |
-| `season` | Season category |
-| `workingday` | Working-day indicator |
-| `casual` | Rentals by casual users |
-| `registered` | Rentals by registered users |
+| `casual` | Number of casual users |
+| `registered` | Number of registered users |
+| `cnt` | Total daily bike rentals |
 
-## Data Checks and Cleansing
+### 2. Open-Meteo Weather Dataset
 
-Before performing the analyses, we:
+Additional historical weather variables are obtained from Open-Meteo.
 
-- Check for missing values.
-- Check for duplicate dates and rows.
-- Verify valid season codes.
-- Verify that total rentals equal casual rentals plus registered rentals.
-- Convert dates into datetime format.
-- Convert season codes into readable season names.
-- Examine relevant numerical ranges.
+- File: `open_meteo_weather.csv`
+- Total records: 731
+- Original columns: 20
+- Time period: 2011–2012
 
-The statistical notebook also converts temperature to Celsius and humidity to percentages.
+Weather source:
 
-The clustering notebook retains temperature on its original normalized scale and standardizes the two clustering features before modelling.
+https://open-meteo.com/en/docs/historical-weather-api
 
-**A normalized temperature value such as 0.685 is not a Celsius measurement.**
+Additional weather variables include:
 
-The reported checks found no missing values or duplicates requiring row removal. All 731 records were retained for clustering.
+- Rainfall
+- Snowfall
+- Precipitation hours
+- Sunshine duration
+- Daylight duration
+- Solar radiation
+- Wind gusts
+- Atmospheric pressure
+- Cloud cover
+- Minimum and maximum temperature
+- Relative humidity
+- Dew point
+
+### Dataset Integration
+
+Both datasets are merged using their date columns.
+
+| Description | Value |
+|---|---:|
+| Bike-sharing records | 731 |
+| Weather records | 731 |
+| Successfully matched records | 731 |
+| Columns after integration | 35 |
+| Missing values | 0 |
+| Duplicate records | 0 |
+| Duplicate dates | 0 |
+
+All original daily rental records are retained after integration.
+
+---
+
+## Repository Structure
+
+```text
+Data_Analysis_Presentation1/
+│
+├── data/
+│   ├── day.csv
+│   └── open_meteo_weather.csv
+│
+├── src/
+│   ├── Group_7_Bike_Sharing_Presentation.ipynb
+│   │
+│   ├── Workshop_B_KMeans/
+│   │   └── Group_7_Workshop_B_KMeans.ipynb
+│   │
+│   ├── Workshop_C/
+│   │   └── Group_7_Bike_Sharing_Workshop_C.ipynb
+│   │
+│   └── Presentation2/
+│       └── Group_7_Bike_Sharing_Classification.ipynb
+│
+├── requirements.txt
+├── .gitignore
+└── README.md
+```
+
+### Notebook Links
+
+| Notebook | Description |
+|---|---|
+| [Presentation 1](src/Group_7_Bike_Sharing_Presentation.ipynb) | Statistical analysis and seasonal comparison |
+| [Workshop B](src/Workshop_B_KMeans/Group_7_Workshop_B_KMeans.ipynb) | K-Means clustering |
+| [Workshop C](src/Workshop_C/Group_7_Bike_Sharing_Workshop_C.ipynb) | Simple and multiple linear regression |
+| [Presentation 2](src/Presentation2/Group_7_Bike_Sharing_Classification.ipynb) | Logistic Regression and Gaussian Naïve Bayes |
+
+---
+
+## Technologies Used
+
+| Technology | Purpose |
+|---|---|
+| Python | Programming language |
+| Jupyter Notebook | Code execution, documentation and analysis |
+| Visual Studio Code | Development environment |
+| Pandas | Data manipulation and cleaning |
+| NumPy | Numerical and mathematical operations |
+| Matplotlib | Data visualization |
+| Seaborn | Statistical visualization |
+| Matplotlib-Venn | Venn diagrams |
+| SciPy | Statistical hypothesis testing |
+| Scikit-learn | Machine learning and preprocessing |
+| Statsmodels | Regression and statistical modeling |
+| IPython | Interactive notebook execution |
+| Git | Version control |
+| GitHub | Repository hosting and collaboration |
+
+---
+
+## Installation and Setup
+
+### Prerequisites
+
+Ensure the following software is installed:
+
+- Python 3
+- Git
+- Visual Studio Code
+- Python extension for Visual Studio Code
+- Jupyter extension for Visual Studio Code
+
+Alternatively, Jupyter Notebook or JupyterLab can be used.
+
+### Step 1 – Clone the Repository
+
+```bash
+git clone https://github.com/shainaulakh/Data_Analysis_Presentation1.git
+```
+
+### Step 2 – Navigate to the Project Directory
+
+```bash
+cd Data_Analysis_Presentation1
+```
+
+### Step 3 – Open the Project in VS Code
+
+```bash
+code .
+```
+
+### Step 4 – Create a Virtual Environment
+
+```bash
+python -m venv .venv
+```
+
+### Step 5 – Activate the Virtual Environment
+
+Windows:
+
+```bash
+.venv\Scripts\activate
+```
+
+Windows PowerShell:
+
+```powershell
+.\.venv\Scripts\Activate.ps1
+```
+
+macOS or Linux:
+
+```bash
+source .venv/bin/activate
+```
+
+### Step 6 – Install Dependencies
+
+```bash
+python -m pip install --upgrade pip
+python -m pip install -r requirements.txt
+```
+
+If the complete pinned environment is incompatible with the selected platform or Python version, install the main notebook dependencies directly:
+
+```bash
+python -m pip install pandas numpy matplotlib matplotlib-venn scipy scikit-learn statsmodels jinja2 seaborn ipython ipykernel
+```
+
+### Step 7 – Configure the Jupyter Kernel
+
+```bash
+python -m ipykernel install --user --name bikeshare --display-name "Python (Bikeshare)"
+```
+
+Select `Python (Bikeshare)` or the project virtual environment as the notebook kernel.
+
+### Step 8 – Run the Notebooks
+
+The recommended execution order is:
+
+1. Presentation 1 – Statistical Analysis
+2. Workshop B – K-Means Clustering
+3. Workshop C – Regression Analysis
+4. Presentation 2 – Binary Classification
+
+Each notebook can also be executed independently with its required datasets and dependencies.
+
+Restart the kernel and run all cells from top to bottom.
+
+### Alternative – JupyterLab
+
+```bash
+python -m pip install jupyterlab
+jupyter lab
+```
+
+---
+
+## Data Preparation
+
+Before implementing statistical and machine learning techniques, data quality and consistency are verified.
+
+The main preparation activities include:
+
+- Loading CSV datasets.
+- Checking missing values.
+- Checking duplicate records and dates.
+- Verifying numerical ranges.
+- Verifying valid season categories.
+- Checking relationships between total, casual and registered rentals.
+- Converting date columns to datetime format.
+- Creating readable season labels where appropriate.
+- Integrating additional weather information.
+- Selecting relevant predictors.
+- Removing variables that may cause data leakage.
+- Encoding categorical features.
+- Scaling numerical features.
+
+All 731 daily records are retained.
+
+The statistical notebook converts normalized temperature into Celsius and humidity into percentages where appropriate.
+
+The clustering notebook retains temperature on its original normalized scale before standardization.
+
+A normalized temperature value such as 0.685 is not a temperature measurement in Celsius.
+
+---
 
 ## Part A – Statistical Analysis
 
-### Descriptive Statistics
+Statistical analysis is performed to understand rental distributions, seasonal differences, variability and relationships between temperature and daily bike rentals.
 
-We calculate:
+### A.1 Descriptive Statistics
+
+The following statistical measures are calculated:
 
 - Mean
 - Median
 - Mode
 - Sample variance
 - Sample standard deviation
-- Quartiles: Q1, Q2 and Q3
-- Maximum, also reported as Q4 or the 100th percentile
+- Minimum
+- Maximum
+- Quartiles
 
-We also compare daily rental demand across the four seasons.
+Overall rental statistics:
 
-### 1. Normality Analysis
+| Statistic | Value |
+|---|---:|
+| Total records | 731 |
+| Mean daily rentals | 4,504.35 |
+| Median daily rentals | 4,548 |
+| Sample standard deviation | 1,937.21 |
+| Minimum daily rentals | 22 |
+| Maximum daily rentals | 8,714 |
 
-We use a **QQ-plot** and the **Shapiro-Wilk test** to assess whether daily rentals follow a normal distribution.
+The descriptive analysis provides an initial understanding of rental demand and variability.
 
-The overall p-value was below 0.05, providing evidence of a departure from normality.
+### A.2 Normality Analysis
 
-Winter and Summer were also tested separately. Both groups showed evidence of non-normality.
+The distribution of daily bike rental counts is examined using:
 
-### 2. F-Test
+- Histograms
+- QQ-plots
+- Shapiro-Wilk test
 
-We use the traditional F-test to compare Winter and Summer population variances.
+The Shapiro-Wilk test is used to assess whether the data follows a normal distribution.
 
-- F-statistic: approximately **1.09**
-- P-value: approximately **0.572**
+The overall p-value is below 0.05, providing evidence that daily rental counts depart from normality.
 
-The result did not provide enough evidence that the variances were different.
+Winter and Summer rental distributions also show evidence of non-normality.
 
-Failing to reject the null hypothesis does not prove equal variances.
+### A.3 F-Test
 
-Because both groups showed departures from normality, the traditional F-test result should be interpreted cautiously.
+The traditional F-test is used to compare the variance of daily rental demand during Winter and Summer.
 
-### 3. Levene's Test
+| Measure | Result |
+|---|---:|
+| F-statistic | Approximately 1.09 |
+| P-value | Approximately 0.572 |
 
-We use the median-based version of Levene's test as an additional variance comparison because it is less sensitive to non-normality.
+The p-value is greater than 0.05.
 
-- Test statistic: **2.3327**
-- P-value: **0.127543**
+Therefore, there is insufficient evidence to conclude that Winter and Summer rental variances are different.
 
-The result did not provide enough evidence of different Winter and Summer variances.
+However, failing to reject the null hypothesis does not prove that the population variances are equal.
 
-Daily observations may be related over time, so independence remains a limitation.
+The result should also be interpreted cautiously because the normality assumption is not fully satisfied.
 
-### 4. Welch's T-Test
+### A.4 Levene's Test
 
-We use Welch's t-test to compare average daily rentals without requiring equal population variances.
+Levene's test is used as an additional method for comparing variances because it is less sensitive to departures from normality.
 
-- Winter average: approximately **2,604 rentals per day**
-- Summer average: approximately **5,644 rentals per day**
-- Observed difference: approximately **3,040 rentals per day**
-- T-statistic: approximately **20.42**
-- P-value: approximately **1.828 × 10⁻⁶²**
+| Measure | Result |
+|---|---:|
+| Test statistic | 2.3327 |
+| P-value | 0.127543 |
 
-The results provide evidence of different population means under the test assumptions.
+The result does not provide sufficient evidence that Winter and Summer have different population variances.
 
-However, consecutive daily observations may be related, which can affect the interpretation of the p-value.
+### A.5 Welch's T-Test
 
-### 5. Z-Score Analysis
+Welch's t-test is used to compare average bike rental demand between Winter and Summer without requiring equal population variances.
 
-We calculate Z-scores to identify days with rental counts unusually far from the overall average.
+| Measure | Result |
+|---|---:|
+| Winter mean rentals | Approximately 2,604 |
+| Summer mean rentals | Approximately 5,644 |
+| Observed mean difference | Approximately 3,040 |
+| T-statistic | Approximately 20.42 |
+| P-value | Approximately 1.828 × 10⁻⁶² |
+
+The p-value is considerably below 0.05.
+
+The results provide evidence of a difference between Winter and Summer average rental demand under the test assumptions.
+
+Summer records show substantially higher observed rental demand.
+
+Daily observations may have temporal dependencies, which can affect statistical inference.
+
+### A.6 Z-Score Analysis
+
+Z-scores identify observations that are unusually far from the overall mean.
+
+Formula:
 
 ```text
-Z-score = (daily rentals − mean rentals) / sample standard deviation
+Z-score = (Observed Value - Mean) / Sample Standard Deviation
 ```
 
 Results:
 
-- Mean rentals: approximately **4,504.35**
-- Sample standard deviation: approximately **1,937.21**
-- Days with absolute Z-scores greater than 2: **10**
-- Unusually low rental days: **7**
-- Unusually high rental days: **3**
+| Description | Value |
+|---|---:|
+| Days with absolute Z-score greater than 2 | 10 |
+| Unusually low rental days | 7 |
+| Unusually high rental days | 3 |
 
-The threshold is an exploratory rule, not proof of incorrect records. These observations were retained.
+These observations are retained because an unusual value does not necessarily represent a data quality issue.
 
-Because the distribution departs from normality, we do not assume that approximately 95% of observations must fall within two standard deviations.
+### A.7 Statistical Visualizations
 
-## Statistical Visualizations
+The following visualizations are included:
 
-The four main visualizations are:
+- Temperature versus rental demand scatterplot.
+- Distribution of daily rental counts.
+- Seasonal rental demand boxplots.
+- Average rental demand by season.
+- Winter and Summer histograms.
+- QQ-plot.
+- Venn diagram comparing warm days above 20°C and high-demand days above 5,000 rentals.
 
-1. **Scatterplot:** Compares temperature and daily rentals.
-2. **Histogram:** Shows the distribution of daily rental totals.
-3. **Boxplot:** Compares rental demand across seasons.
-4. **Venn diagram:** Shows the overlap between warm days above 20°C and high-demand days with more than 5,000 rentals.
+### Statistical Analysis Conclusion
 
-Additional charts include:
+The statistical results demonstrate an association between seasonal conditions and bicycle rental demand.
 
-- Average daily rentals by season
-- Separate Winter and Summer histograms
-- Normal QQ-plot
+Summer has substantially higher observed average daily rentals than Winter.
+
+However, demand is influenced by multiple factors, and these statistical relationships do not establish causation.
+
+---
 
 ## Part B – K-Means Clustering
 
-### Purpose
+K-Means clustering is implemented to identify groups of daily observations with similar temperature and rental demand characteristics.
 
-K-means is an unsupervised learning method that groups similar observations without predefined group labels.
+K-Means is an unsupervised machine learning algorithm that groups observations based on their similarity without requiring predefined class labels.
 
-We use it to identify different types of bike-rental days and examine how these groups relate to seasons and other characteristics.
+### B.1 Selected Features
 
-### Selected Clustering Features
+The following numerical features are used for clustering:
 
-We use two numerical features:
+1. Normalized temperature (`temp`)
+2. Total daily rental count (`cnt`)
 
-1. **Normalized temperature (`temp`)**
-2. **Total daily rentals (`cnt`)**
+Other variables, including season, humidity and working-day status, are used after clustering to interpret the identified groups.
 
-Temperature describes daily conditions, while rental counts describe demand.
+### B.2 Outlier Analysis
 
-Season, humidity and working-day status are used afterwards to describe the groups. They are not used to form the clusters.
+Outlier analysis is performed using:
 
-### Outlier Analysis
+- Boxplots
+- Interquartile Range (IQR)
+- Lower and upper outlier boundaries
 
-We examine temperature and rental counts using boxplots and the 1.5 × IQR rule.
-
-```text
-IQR = Q3 − Q1
-
-Lower boundary = Q1 − 1.5 × IQR
-Upper boundary = Q3 + 1.5 × IQR
-```
-
-No observations were flagged by this rule in the two selected features.
-
-This does not prove that the dataset contains no unusual observations.
-
-### Feature Standardization
-
-We compare two scaling methods:
-
-**Min-Max scaling**
+Formula:
 
 ```text
-Scaled value = (value − minimum) / (maximum − minimum)
+IQR = Q3 - Q1
+
+Lower Boundary = Q1 - 1.5 × IQR
+
+Upper Boundary = Q3 + 1.5 × IQR
 ```
 
-**Z-score standardization**
+No observations are flagged by the IQR rule for the two selected clustering features.
+
+Therefore, all 731 observations are retained.
+
+This does not prove that unusual observations are absent.
+
+### B.3 Feature Scaling
+
+Two scaling techniques are examined:
+
+- Min-Max Normalization
+- Z-Score Standardization
+
+Min-Max formula:
 
 ```text
-Z-score = (value − feature mean) / feature sample standard deviation
+Scaled Value = (Value - Minimum) / (Maximum - Minimum)
 ```
 
-We select **Z-score standardization** for clustering.
+Z-Score formula:
 
-Rental counts are measured in thousands, while normalized temperatures are below one. Without standardization, rental counts could dominate distance calculations.
+```text
+Z-score = (Value - Feature Mean) / Feature Standard Deviation
+```
 
-The final standardized input contains:
+Z-Score Standardization is selected for the final clustering model.
 
-- **731 observations**
-- **2 features**
-- No missing or infinite values
+Rental counts are measured in thousands, while normalized temperature values are below one.
 
-### K-Means Implementation
+Standardization reduces the effect of different measurement scales on distance calculations.
 
-We fit models for K values from 1 through 7 using:
+### B.4 K-Means Implementation
+
+K-Means models with different numbers of clusters are evaluated.
+
+The model configuration is:
 
 ```python
 KMeans(
@@ -263,94 +576,69 @@ KMeans(
 )
 ```
 
-- `n_clusters`: Number of groups.
-- `max_iter`: Maximum iterations per initialization.
-- `n_init`: Number of initializations.
-- `random_state`: Controls random choices for reproducibility in the same environment.
+Models are evaluated for K values from 1 to 7.
 
-### Selecting the Number of Clusters
+### B.5 Selecting the Number of Clusters
 
-We compare models using:
+The following methods are used:
 
-- Within-cluster sum of squares
-- Elbow chart
-- Silhouette scores
-- Cluster scatterplots
-- Cluster centres
+- Within-Cluster Sum of Squares (WCSS)
+- Elbow method
+- Silhouette score
+- Cluster visualization
 - Cluster sizes
-- Total and between-cluster sums of squares
+- Cluster centers
+- Between-Cluster Sum of Squares (BCSS)
+- Total Sum of Squares (TSS)
 
-The silhouette results were approximately:
+Selected silhouette results:
 
-| Number of clusters | Silhouette score |
+| Number of Clusters | Silhouette Score |
 |---|---:|
-| 2 | 0.5048 |
-| 4 | 0.4297 |
+| K = 2 | 0.5048 |
+| K = 4 | 0.4297 |
 
-K = 2 has the highest tested silhouette score.
+Although K = 2 has the highest tested silhouette score, K = 4 is selected because it provides more detailed and meaningful groups for interpreting rental demand.
 
-We select **K = 4** because it provides more detailed and interpretable groups, while acknowledging the lower silhouette score.
+This represents a trade-off between cluster separation and interpretability.
 
-This is a trade-off between separation and descriptive detail. Four clusters are not the only possible solution.
+For the final four-cluster model:
 
-For K = 4:
+| Metric | Result |
+|---|---:|
+| Selected K | 4 |
+| WCSS | Approximately 270.484 |
+| BCSS as a percentage of TSS | Approximately 81.47% |
 
-- WCSS: approximately **270.484**
-- BCSS as a percentage of TSS: approximately **81.47%**
+The BCSS percentage represents variation in the standardized feature space and should not be interpreted as classification accuracy.
 
-The BCSS percentage describes variation in the standardized feature space. **It is not prediction accuracy.**
+### B.6 Final Cluster Results
 
-### Cluster Interpretation
-
-We attach the final cluster labels to the complete cleaned dataset.
-
-We then:
-
-- Calculate cluster sizes and percentages.
-- Calculate descriptive statistics.
-- Convert standardized centres back to original feature scales.
-- Compare humidity and working days.
-- Examine seasonal composition.
-- Assign descriptive names.
-- Explain practical insights and limitations.
-
-The inverse transformation is:
-
-```text
-Original centre =
-standardized centre × original sample standard deviation
-+ original mean
-```
-
-Rental centres return to rental counts. Temperature centres return to the original normalized scale, not Celsius.
-
-## Final Cluster Results
-
-| Cluster | Descriptive name | Days | Share of dataset | Mean normalized temperature | Mean daily rentals |
+| Cluster | Descriptive Name | Days | Dataset Share | Mean Normalized Temperature | Mean Daily Rentals |
 |---|---|---:|---:|---:|---:|
 | 0 | Warm Days, Moderate Demand | 169 | 23.12% | 0.685 | 4,522 |
 | 1 | Cool Days, Moderate Demand | 205 | 28.04% | 0.407 | 4,470 |
 | 2 | Warm Days, High Demand | 179 | 24.49% | 0.634 | 7,040 |
 | 3 | Cold Days, Low Demand | 178 | 24.35% | 0.279 | 1,978 |
 
-Values are rounded for readability.
+Cluster numbers are identifiers rather than rankings.
 
-The names describe relative differences within this dataset. Individual days can differ from their cluster averages.
+The cluster centers are converted back to their original feature scales for interpretation.
 
-Cluster numbers are identifiers, not rankings. Labels may change when model settings or environments change.
+Temperature values remain on their normalized scale.
 
-### Humidity and Working Days
+### B.7 Humidity and Working-Day Comparison
 
-| Cluster | Average humidity | Working-day percentage |
+| Cluster | Average Humidity | Working-Day Percentage |
 |---|---:|---:|
 | 0 | 67.3% | 71.6% |
 | 1 | 62.1% | 70.7% |
 | 2 | 61.3% | 69.3% |
 | 3 | 60.8% | 61.8% |
 
-Working-day percentage describes the share of days in each cluster classified as working days. It does not represent the percentage of customers who commute.
+The working-day percentage represents the proportion of working days within each cluster, not the proportion of customers who commute.
 
-## Seasonal Composition of Clusters
+### B.8 Seasonal Composition
 
 | Cluster | Winter | Spring | Summer | Fall |
 |---|---:|---:|---:|---:|
@@ -359,200 +647,525 @@ Working-day percentage describes the share of days in each cluster classified as
 | 2 | 3.35% | 32.40% | 45.81% | 18.44% |
 | 3 | 72.47% | 12.92% | 0.00% | 14.61% |
 
-Percentages describe seasons **within each cluster**. Rounding may cause small differences from 100%.
+Percentages represent seasonal composition within each cluster.
 
-For example, 72.47% of Cluster 3's days occurred in Winter. This does not mean that 72.47% of all Winter days belong to Cluster 3.
+Cluster 3 mainly contains cold Winter days with low rental demand.
 
-A **100% stacked bar chart** visualizes these patterns.
+Cluster 2 contains warm days with the highest average rental demand.
 
-Summer days appear in both moderate-demand and high-demand clusters, showing differences beyond season labels alone.
+### B.9 Clustering Insights
 
-## Part C – Predicting Daily Rentals
+- Warm days generally show higher rental demand than cold days.
+- The highest-demand cluster averages approximately 7,040 rentals per day.
+- Cold days show considerably lower average rental demand.
+- Temperature alone does not fully explain rental demand.
+- Humidity, season and working-day characteristics provide additional information for interpreting the clusters.
 
-We matched Capital Bikeshare records with daily Open-Meteo weather observations by date. All 731 days matched. We kept 25 predictors, including rainfall, sunshine, holidays and weekdays. We excluded casual and registered rental counts because they add up to the target, `cnt`. [Workshop C notebook](src/Workshop_C/Group_7_Bike_Sharing_Workshop_C.ipynb)
+### B.10 Clustering Limitations
 
-We trained each model on the same 511 days and tested it on the remaining 220 days. For the smaller model, we started with all 25 predictors and used backward elimination on the training data. Ten predictors remained. The table reports training R² and prediction error in rentals per day. A lower test RMSE means closer predictions on the held-out days.
+- Only temperature and rental counts are used to create the clusters.
+- Cluster results depend on scaling and initialization.
+- K = 4 is selected partly for descriptive interpretability.
+- Rental demand differences are partly expected because rental count is itself a clustering feature.
+- The clustering model does not directly predict future rental demand.
 
-| Model | R² | Adjusted R² | Training RMSE | Test RMSE |
+### Clustering Conclusion
+
+The K-Means model identifies four interpretable categories of rental days.
+
+The clusters provide additional insights into the relationship between temperature, seasonal conditions and observed bike rental demand.
+
+---
+
+## Part C – Regression Analysis
+
+Workshop C investigates how weather and calendar variables can predict the total number of daily bike rentals.
+
+Both simple and multiple linear regression techniques are implemented.
+
+### C.1 Dataset Integration
+
+The original Capital Bikeshare dataset is merged with the Open-Meteo weather dataset by date.
+
+All 731 daily records are successfully matched.
+
+A total of 25 predictors are retained for the full regression model.
+
+Rental count components, including casual and registered rentals, are excluded from the input features to prevent data leakage.
+
+### C.2 Training and Testing Split
+
+| Dataset | Number of Records |
+|---|---:|
+| Training | 511 |
+| Testing | 220 |
+| Total | 731 |
+
+All regression models use the same data split.
+
+### C.3 Simple Linear Regression
+
+Two simple linear regression models are implemented.
+
+#### Model 1 – Temperature
+
+The first model uses temperature to predict total daily bike rentals.
+
+#### Model 2 – Rainfall
+
+The second model uses rainfall to predict total daily bike rentals.
+
+These models establish individual predictor baselines for comparison with multiple linear regression.
+
+### C.4 Multiple Linear Regression
+
+Two multiple regression models are evaluated:
+
+- Full model containing 25 predictors.
+- Reduced model containing 10 predictors.
+
+Backward elimination is performed using the training data to identify a smaller set of predictors.
+
+### C.5 Regression Evaluation Metrics
+
+The models are evaluated using:
+
+- R-squared (R²)
+- Adjusted R-squared
+- Root Mean Squared Error (RMSE)
+- Training and testing prediction errors
+
+R-squared measures the proportion of variation explained by the regression model.
+
+Adjusted R-squared accounts for the number of predictors.
+
+RMSE measures prediction error in rentals per day.
+
+Lower RMSE indicates better prediction performance.
+
+### C.6 Regression Model Comparison
+
+| Model | Training R² | Adjusted R² | Training RMSE | Testing RMSE |
 |---|---:|---:|---:|---:|
-| Temperature only | 0.3980 | 0.3968 | 1,480.05 | 1,569.03 |
-| Rainfall only | 0.0487 | 0.0468 | 1,860.56 | 1,891.61 |
-| Full model (25 predictors) | 0.8791 | 0.8662 | 663.40 | **651.19** |
-| Smaller model (10 predictors) | 0.8735 | 0.8664 | 678.56 | 676.98 |
+| Temperature Only | 0.3980 | 0.3968 | 1,480.05 | 1,569.03 |
+| Rainfall Only | 0.0487 | 0.0468 | 1,860.56 | 1,891.61 |
+| Full Model – 25 Predictors | 0.8791 | 0.8662 | 663.40 | **651.19** |
+| Reduced Model – 10 Predictors | 0.8735 | 0.8664 | 678.56 | 676.98 |
 
-The full model gave the lowest test error. Its test RMSE was **58.5% lower** than temperature alone. Removing 15 predictors increased test RMSE by only **25.79 rentals per day**, so the smaller model came close with fewer inputs.
+### C.7 Regression Findings
+
+- Temperature alone provides better predictions than rainfall alone.
+- Multiple regression substantially improves prediction performance.
+- The full regression model achieves the lowest testing RMSE of 651.19 rentals.
+- The full model reduces testing RMSE by approximately 58.5% compared with the temperature-only model.
+- The reduced model achieves comparable performance using fewer predictors.
+- Removing 15 predictors increases testing RMSE by only 25.79 rentals per day.
+
+### Regression Conclusion
+
+Combining weather and calendar variables provides better rental demand predictions than using individual predictors.
+
+The full multiple regression model achieves the lowest testing prediction error.
+
+The reduced model provides a useful alternative when model simplicity and interpretability are important.
+
+---
 
 ## Presentation 2 – Binary Classification
 
-[Open the classification notebook](src/Presentation2/Group_7_Bike_Sharing_Classification.ipynb).
+[Open the completed classification notebook](src/Presentation2/Group_7_Bike_Sharing_Classification.ipynb)
 
-Both classifiers use the same 731 historical days and a 70/30 split (511 training, 220 testing; random state 42). The training median of 4,586 rentals defines low demand (class 0, below 4,586) and high demand (class 1, at least 4,586). The target rental count, its components, date and record identifier are excluded from the predictors. Training-only correlation analysis removes redundant numerical features; categorical encoding and numerical scaling are fitted on training records and applied to testing records. Both models use the same 41 prepared features.
+Presentation 2 extends the previous regression analysis by converting daily rental demand into a binary classification problem.
 
-- **Member 1 – Logistic Regression:** preparation, training, evaluation and coefficient interpretation.
-- **Member 2 – Gaussian Naïve Bayes:** input checks, class-conditional distributions and correlations, model fitting, predictions, evaluation, limitations and handover.
-- **Member 3 – Comparative analysis:** compare the shared metrics and errors, justify the preferred classifier and complete the conclusion.
+Two supervised machine learning classifiers are implemented:
 
-Both models are evaluated with training and testing confusion matrices (class order 0, 1), accuracy, balanced accuracy and F1-score for high demand (class 1). Run the notebook to calculate the Naïve Bayes results; no unverified numeric scores or final model ranking are stated here.
+1. Logistic Regression
+2. Gaussian Naïve Bayes
 
-Gaussian Naïve Bayes approximates class-specific feature distributions as Gaussian and assumes conditional independence. Encoded indicators and related weather or calendar variables can violate these assumptions. Estimated probabilities are not validated for calibration. The random historical split does not establish future forecasting performance.
+### D.1 Project Objective
 
-## Practical Business Insights
+The objective is to classify daily rental demand as high or low using weather and calendar variables.
 
-### 1. Investigate Capacity for High-Demand Periods
+Both classifiers are trained and evaluated using the same datasets to provide a fair comparison.
 
-The high-demand cluster averages approximately 7,040 rentals per day.
+### D.2 Classification Dataset Summary
 
-These historical observations suggest periods worth investigating when planning staffing and serviceable bike availability.
+| Description | Value |
+|---|---:|
+| Total records | 731 |
+| Merged dataset columns | 35 |
+| Initial candidate predictors | 30 |
+| Removed redundant predictors | 7 |
+| Selected predictors | 23 |
+| Final prepared features | 41 |
+| Training records | 511 |
+| Testing records | 220 |
+| Training/testing ratio | 70:30 |
+| Random state | 42 |
+| Classification threshold | 4,586 rentals |
 
-Station-level information would be needed to determine where bikes should be placed.
+### D.3 Feature Selection
 
-### 2. Consider Maintenance During Quieter Periods
+The following columns are excluded from the input features:
 
-The low-demand cluster averages approximately 1,978 rentals per day and mainly contains Winter days.
-
-Historically quieter periods may provide maintenance opportunities, subject to current demand.
-
-### 3. Consider More Than Temperature
-
-The warmest cluster does not have the highest average demand.
-
-Planning should therefore investigate other information, such as season, weather and year.
-
-These insights suggest opportunities for further analysis rather than automatic operational decisions.
-
-## Technologies Used
-
-- Python
-- Jupyter Notebook
-- Visual Studio Code
-- Pandas
-- NumPy
-- Matplotlib
-- Matplotlib-Venn
-- Seaborn
-- IPython / ipykernel
-- SciPy
-- Scikit-learn
-- Statsmodels
-- Git/GitHub
-
-## How to Run the Project
-
-1. Clone or download the repository.
-2. Open the project in Visual Studio Code or a Jupyter-compatible editor.
-3. Install the required libraries.
-4. Keep the supplied CSV files in the repository’s `data` folder.
-5. Open the statistical, K-means, Workshop C, or Presentation 2 classification notebook.
-6. Select the correct Python kernel.
-7. Restart the kernel and run all cells from top to bottom.
-
-### Install Dependencies
-
-```bash
-python -m pip install pandas numpy matplotlib matplotlib-venn scipy scikit-learn statsmodels jinja2 seaborn ipython ipykernel
+```python
+excluded_columns = [
+    "instant",
+    "dteday",
+    "casual",
+    "registered",
+    "cnt"
+]
 ```
 
-For standalone JupyterLab:
+The record identifier and raw date are excluded because they are not used directly as classification predictors.
 
-```bash
-python -m pip install jupyterlab
-jupyter lab
+Casual, registered and total rental counts are excluded to prevent data leakage.
+
+The total rental count is retained separately for creating the binary dependent variable.
+
+### D.4 Binary Target Creation
+
+The median rental count of the training dataset is used to create the binary target variable.
+
+The classification threshold is 4,586 rentals.
+
+| Class | Demand Category | Definition |
+|---|---|---|
+| 0 | Low Demand | Below 4,586 rentals |
+| 1 | High Demand | At least 4,586 rentals |
+
+The binary target is created using:
+
+```python
+y_train = (cnt_train >= demand_threshold).astype(int)
+y_test = (cnt_test >= demand_threshold).astype(int)
 ```
 
-The requirements file retains the original pinned environment, including additional packages. Use the direct install command above for a smaller notebook environment if the full pinned environment is incompatible with your platform or Python version.
+The threshold is calculated using the training data only to prevent information leakage from the testing dataset.
 
-```bash
-python -m pip install -r requirements.txt
+### D.5 Class Distribution
+
+| Demand Category | Training Count | Training Share | Testing Count | Testing Share |
+|---|---:|---:|---:|---:|
+| Low Demand (0) | 255 | 49.90% | 120 | 54.55% |
+| High Demand (1) | 256 | 50.10% | 100 | 45.45% |
+| Total | 511 | 100% | 220 | 100% |
+
+The datasets have reasonably balanced class distributions.
+
+No oversampling or undersampling technique is applied.
+
+### D.6 Training and Testing Dataset Comparison
+
+Training and testing datasets are compared using:
+
+- Class proportions
+- Mean
+- Median
+- Standard deviation
+- Numerical feature distributions
+- Categorical feature distributions
+- Standardized Mean Difference (SMD)
+
+All numerical features have SMD values below 0.2.
+
+The results suggest relatively small differences in numerical feature means between the training and testing datasets.
+
+### D.7 Correlation Analysis
+
+Correlation analysis is performed using training data to identify highly correlated numerical predictors.
+
+The following redundant features are removed:
+
+- `atemp`
+- `temperature_2m_max`
+- `temperature_2m_min`
+- `dew_point_2m_mean`
+- `pressure_msl_max`
+- `pressure_msl_min`
+- `wind_speed_10m_max`
+
+After feature selection, 23 predictors remain.
+
+Removing redundant features helps reduce multicollinearity and improves model interpretability.
+
+### D.8 Categorical Encoding
+
+One-Hot Encoding is applied to:
+
+- Season
+- Month
+- Weekday
+- Weather condition
+
+Existing binary variables are retained without additional encoding.
+
+The encoder is fitted using training data and then applied to the testing dataset.
+
+The number of features increases from 23 to 41 after encoding.
+
+### D.9 Feature Scaling
+
+StandardScaler is applied to numerical predictors.
+
+Formula:
+
+```text
+Standardized Value = (Value - Training Mean) / Training Standard Deviation
 ```
 
-### Dataset Loading
+The scaler is fitted using the training dataset.
 
-**Statistical notebook**
+The same scaler is applied to the testing dataset.
 
-Checks `data/day.csv` and `../data/day.csv`. If neither exists, the code downloads a copy from the team's repository. This requires internet access.
+Both classifiers use the same 41 prepared features.
 
-**K-means notebook**
+---
 
-Searches the current folder and its parent folders for `data/day.csv`. It does not download the dataset automatically.
+### D.10 Model 1 – Logistic Regression
 
-**Workshop C notebook**
+Logistic Regression is a supervised machine learning algorithm used for binary classification.
 
-Searches the current folder and its parents for `data/day.csv` and `data/open_meteo_weather.csv`. Both files are included in the repository.
+It estimates the probability that an observation belongs to a particular class.
 
-**Presentation 2 classification notebook**
+The model configuration is:
 
-Searches the current folder and its parents for `data/day.csv` and `data/open_meteo_weather.csv`. Restart the kernel and run all cells to generate the classification results.
+```python
+logistic_model = LogisticRegression(
+    max_iter=1000,
+    random_state=42
+)
+```
 
-## Troubleshooting
+The model uses default L2 regularization to help control large coefficient values and reduce the risk of overfitting.
 
-### Missing Package
+The following activities are performed:
 
-Install the package in the same Python environment selected as the notebook kernel.
+- Model training.
+- Training and testing predictions.
+- Confusion matrix generation.
+- Accuracy calculation.
+- Balanced Accuracy calculation.
+- F1-score calculation.
+- Performance visualization.
+- Regression coefficient analysis.
+- Assumptions and limitations analysis.
 
-### Dataset Not Found
+#### Logistic Regression Coefficient Analysis
 
-Check that `day.csv` is inside the project's `data` folder.
+The model coefficients are examined to understand associations between the input predictors and the predicted probability of high rental demand.
 
-### Variable Not Defined
+Important predictors include:
 
-Run the earlier cells first, or restart the kernel and run all cells in order.
+| Feature | Coefficient |
+|---|---:|
+| Year (`yr`) | 3.9476 |
+| Season 4 | 2.6958 |
+| Month 9 | 1.5317 |
+| Daylight Duration | 1.2516 |
+| Temperature | 1.2479 |
+| Month 7 | -1.0498 |
+| Maximum Wind Gusts | -1.0139 |
+| Month 10 | 0.9647 |
+| Month 12 | 0.9536 |
+| Rainfall | -0.6874 |
 
-## Project Limitations
+Positive coefficients are associated with higher predicted log-odds of high demand, while negative coefficients are associated with lower predicted log-odds, holding other predictors constant.
 
-- The dataset covers 2011–2012 and does not represent current demand.
-- Daily observations may be related over time, affecting statistical-test assumptions.
-- The traditional F-test's normality assumption is not supported by the seasonal checks.
-- Historical associations do not establish causation.
-- Only temperature and rentals define the clusters.
-- Differences in rentals between clusters are partly expected because rentals helped form the groups.
-- K-means results depend on scaling, initialization and the choice of K.
-- Daily totals hide hourly peaks and station-level differences.
-- The clustering model requires a day's rental total and does not directly predict future demand using the same inputs.
+Coefficient values depend on feature scaling and categorical encoding.
 
-## Future Improvements
+These associations do not establish causal relationships.
 
-- Use more recent data.
-- Compare patterns across years.
-- Investigate weather, wind speed and customer-type differences.
-- Check cluster stability with different random seeds and iteration limits.
-- Compare clustering results under different scaling methods.
-- Use hourly and station-level data.
-- Consider time-aware statistical methods.
-- Develop a separate forecasting model if future demand prediction is required.
+---
 
-These are proposed improvements unless their implementation is shown in the notebooks.
+### D.11 Model 2 – Gaussian Naïve Bayes
 
-## Presentation
+Gaussian Naïve Bayes is a probabilistic classification algorithm based on Bayes' theorem.
 
-The statistical and K-means notebooks include five-minute presentation guides. For Workshop C, we present from the submitted regression notebook within the seven-minute limit. Presentation 2 is also presented from the submitted classification notebook. The presentations cover:
+It assumes that numerical features approximately follow Gaussian distributions within each class and that features are conditionally independent given the target class.
 
-1. Research question and project context
-2. Dataset and preparation
-3. Methods and justification
-4. Main results
-5. Practical insights
-6. Limitations and conclusion
+The model configuration is:
 
-All team members should understand the complete analysis and be prepared to answer questions.
+```python
+nb_model = GaussianNB()
+```
 
-## Conclusion
+The following activities are performed:
 
-The statistical analysis shows higher observed average rentals in Summer than Winter, with statistical inference subject to the stated assumptions.
+- Verification of input features.
+- Class-conditional feature distribution analysis.
+- Skewness and variance analysis.
+- Conditional independence analysis.
+- Binary feature analysis.
+- Model training.
+- Class prior probability analysis.
+- Training and testing predictions.
+- Confusion matrix generation.
+- Evaluation metric calculation.
+- Performance and limitations analysis.
 
-The K-means analysis identifies four understandable types of rental days. Their seasonal composition provides additional detail beyond a comparison of seasons alone.
+#### Class Prior Probabilities
 
-In Workshop C, the combined weather and calendar model predicted historical daily rentals more accurately than either single-predictor model.
+| Demand Category | Training Records | Learned Prior Probability |
+|---|---:|---:|
+| Low Demand (0) | 255 | 0.499 |
+| High Demand (1) | 256 | 0.501 |
 
-## References
+Both classes have approximately equal prior probabilities.
 
-Fanaee-T, H. (2013). *Bike Sharing* [Dataset]. UCI Machine Learning Repository.  
-https://doi.org/10.24432/C5W894
+#### Gaussian Naïve Bayes Assumptions
 
-Open-Meteo. [Historical Weather API documentation](https://open-meteo.com/en/docs/historical-weather-api)
+Some predictors do not fully satisfy Gaussian and conditional independence assumptions.
 
-PROG8431 course materials:
+For example:
 
-- Problem Analysis Workshop B – K-Means Clustering
-- Week 7 clustering lecture and demonstration materials
-- Problem Analysis Workshop C – Transformation/Linear Regression
-- Presentation 2 – Classification and Lecture 12 classification demonstration
+- Rainfall and snowfall distributions can be skewed.
+- One-hot encoded features contain binary values.
+- Weather variables may remain correlated.
+- Related calendar indicators may not be conditionally independent.
+
+The model is retained to provide a consistent comparison with Logistic Regression.
+
+Its predicted probabilities are not independently verified for calibration.
+
+---
+
+### D.12 Classification Evaluation Metrics
+
+Both classifiers are evaluated using the following metrics.
+
+| Metric | Description |
+|---|---|
+| Accuracy | Percentage of all predictions classified correctly |
+| Balanced Accuracy | Average recall of the two demand classes |
+| F1-score | Harmonic mean of precision and recall |
+| Precision | Percentage of predicted high-demand days that are actually high demand |
+| Recall | Percentage of actual high-demand days correctly identified |
+| Specificity | Percentage of actual low-demand days correctly identified |
+
+High demand, class 1, is treated as the positive class.
+
+Evaluation formulas:
+
+```text
+Accuracy = (TP + TN) / (TP + TN + FP + FN)
+
+Precision = TP / (TP + FP)
+
+Recall = TP / (TP + FN)
+
+Specificity = TN / (TN + FP)
+
+Balanced Accuracy = (Recall + Specificity) / 2
+
+F1-score = 2 × Precision × Recall / (Precision + Recall)
+```
+
+### D.13 Training Performance Comparison
+
+| Evaluation Metric | Logistic Regression | Gaussian Naïve Bayes |
+|---|---:|---:|
+| Accuracy | **91.00%** | 72.60% |
+| Balanced Accuracy | **90.99%** | 72.57% |
+| F1-score | **91.29%** | 76.74% |
+| Correct Predictions | **465** | 371 |
+| Total Errors | **46** | 140 |
+
+Logistic Regression achieves higher performance across all three main training evaluation metrics.
+
+### D.14 Testing Performance Comparison
+
+| Evaluation Metric | Logistic Regression | Gaussian Naïve Bayes |
+|---|---:|---:|
+| Accuracy | **89.55%** | 74.09% |
+| Balanced Accuracy | **89.58%** | 75.58% |
+| F1-score | **88.67%** | 76.35% |
+| Precision | **87.38%** | 65.25% |
+| Recall | 90.00% | **92.00%** |
+| Specificity | **89.17%** | 59.17% |
+| Correct Predictions | **197** | 163 |
+| Total Errors | **23** | 57 |
+| Error Rate | **10.45%** | 25.91% |
+
+Logistic Regression achieves better overall testing performance.
+
+Gaussian Naïve Bayes achieves slightly higher recall for actual high-demand days.
+
+### D.15 Confusion Matrix Comparison
+
+A confusion matrix compares actual demand categories with predicted demand categories.
+
+The class order is 0 followed by 1.
+
+| Classifier | Dataset | TN | FP | FN | TP |
+|---|---|---:|---:|---:|---:|
+| Logistic Regression | Training | 224 | 31 | 15 | 241 |
+| Logistic Regression | Testing | 107 | 13 | 10 | 90 |
+| Gaussian Naïve Bayes | Training | 140 | 115 | 25 | 231 |
+| Gaussian Naïve Bayes | Testing | 71 | 49 | 8 | 92 |
+
+Where:
+
+- TN: True Negative – Low demand correctly predicted as low.
+- FP: False Positive – Low demand incorrectly predicted as high.
+- FN: False Negative – High demand incorrectly predicted as low.
+- TP: True Positive – High demand correctly predicted as high.
+
+### D.16 Classification Error Analysis
+
+Logistic Regression produces 23 testing errors, while Gaussian Naïve Bayes produces 57 testing errors.
+
+Logistic Regression makes 34 fewer incorrect predictions.
+
+The possible operational consequences of classification errors include:
+
+| Error Type | Possible Business Impact |
+|---|---|
+| False Positive | Unnecessary bicycle allocation during low-demand days |
+| False Negative | Insufficient bicycles during high-demand days |
+
+Gaussian Naïve Bayes produces fewer false negatives but substantially more false positives.
+
+Logistic Regression provides a better balance between both types of classification errors.
+
+### D.17 Model Generalization Analysis
+
+| Classifier | Training Accuracy | Testing Accuracy | Training − Testing Gap |
+|---|---:|---:|---:|
+| Logistic Regression | 91.00% | 89.55% | 1.45 percentage points |
+| Gaussian Naïve Bayes | 72.60% | 74.09% | -1.49 percentage points |
+
+Both classifiers show relatively small differences between training and testing accuracy.
+
+However, a small performance gap alone does not guarantee good generalization.
+
+Logistic Regression achieves higher performance on both datasets.
+
+Further validation is required to evaluate future rental demand.
+
+### D.18 Best-Performing Classifier
+
+**Logistic Regression is selected as the best-performing classifier for this project.**
+
+The reasons include:
+
+- Highest testing accuracy of 89.55%.
+- Highest balanced accuracy of 89.58%.
+- Highest F1-score of 88.67%.
+- Correctly classifies 197 out of 220 testing records.
+- Produces 34 fewer testing errors than Gaussian Naïve Bayes.
+- Achieves better precision and specificity.
+- Demonstrates consistent performance across training and testing data.
+
+Logistic Regression does not require predictors to follow Gaussian distributions or be conditionally independent.
+
+Some weather and calendar predictors in the dataset do not fully satisfy Gaussian Naïve Bayes assumptions.
+
+### D.19 When Gaussian Naïve Bayes Would Be Preferred
+
+Although Logistic Regression performs better overall, Gaussian Naïve Bayes may be useful in certain situations.
+
+- When identifying as many high-demand days as possible is the main priority.
+- When reducing false negatives is more important than reducing false positives.
+- When a simple probabil
