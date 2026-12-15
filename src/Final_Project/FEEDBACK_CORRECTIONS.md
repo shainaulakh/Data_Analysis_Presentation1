@@ -12,7 +12,7 @@ All three refers to Sukhchain, Preethi and Arya. Verify each correction against 
 |Workshop A|Timing|Time the statistics segment and transitions|All three|Pending|Rehearsal log within 15 minutes overall|
 |Workshop A|Audience engagement|Practice looking up from the notebook|All three|Pending|Peer observation of eye contact|
 |Workshop A|Question readiness|Rotate questions across sections|All three|Pending|Each member explains another section|
-|Workshop B|Preserve full-mark clustering|Replicate scaling, initialization and K selection|Sukhchain and Arya|Pending|Compare four cluster profiles, WCSS and silhouette with Workshop B|
+|Workshop B|Preserve full-mark clustering|Replicate scaling, initialization and K selection|Sukhchain and Arya|In Progress|Section 9 reproduced sizes and WCSS 270.484. Arya to check profiles and silhouette trade-off independently.|
 |Workshop B|Timing and readiness|Rehearse a concise explanation of the K trade-off|All three|Pending|Timed demo and backup visuals|
 |Workshop C|Training/testing similarity|Quantify differences alongside comparable plots|Preethi|Pending|Feature-level comparison table|
 |Workshop C|Instructor-style numerical KS tests|Match instructor format for two-sample KS comparisons|Preethi|Pending|Statistic, p-value and interpretation per numeric feature|
@@ -21,5 +21,5 @@ All three refers to Sukhchain, Preethi and Arya. Verify each correction against 
 |Workshop C|SLR and MLR coefficients|Explain units, reference levels and adjusted versus marginal relationships|Preethi|Pending|Worked interpretations for both model types|
 |Workshop C|Regression diagnostics|Inspect linearity, spread, normality, temporal dependence, influence and collinearity|Preethi|Pending|Residual plots, diagnostic results and implications|
 |Workshop C|Submission matches GitHub|Compare submitted bytes with the final approved version|Arya|Pending|Matching hashes and commit identifier|
-|Presentation 2|Preserve classification methods and results|Reproduce training-only threshold, encoding, scaling and both classifiers|Sukhchain and Arya|Pending|Compare held-out metrics and confusion matrices with saved baselines|
-|Presentation 2|Comparison quality and rationale|Evaluate both models on identical days and discuss error costs|Arya|Pending|Balanced accuracy, F1, error counts and justified choice|
+|Presentation 2|Preserve classification methods and results|Reproduce training-only threshold, encoding, scaling and both classifiers|Sukhchain and Arya|In Progress|Sections 14–16 reproduced both test matrices and metrics. Arya to review the split and inputs independently.|
+|Presentation 2|Comparison quality and rationale|Evaluate both models on identical days and discuss error costs|Sukhchain and Arya|In Progress|Section 16 compares 23 versus 57 errors and an illustrative 18-to-1 break-even ratio. Arya to review the recommendation and limitations.|
