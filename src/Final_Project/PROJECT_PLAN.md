@@ -19,8 +19,8 @@ Compare Winter and Summer mean rentals. Separately, test whether combined calend
 ## Development and handover
 
 1. **Foundation verified.** Audit, dedicated environment and Sections 1–4. Select Python (Group 7 Final Project) and run in order. The notebook passed from the repository root, src and src/Final_Project.
-2. **Pending.** Sukhchain integrates EDA and prior baselines. Preethi revises inference, time series and reduction. Preserve original notebooks as read-only references.
-3. **Pending.** Reproduce Workshop B and Presentation 2 results, document deviations, revise regression diagnostics and compare model errors. Arya reviews evidence and adds probability reasoning.
+2. **Baseline integrated.** Sukhchain integrated EDA, seasonal tests, Workshop B clustering, the historical split and Workshop C regression in Sections 5–6 and 9–13. The executed models reproduced the published test errors. The training-only temperature correlation was 0.9965 versus 0.9917 across all days. Preserve original notebooks as read-only references.
+3. **Corrections and remaining analyses pending.** Preethi will review seasonal inference, dependence, intervals and effect sizes, complete time series and reduction, and add KS, Chi-Square, Spearman, coefficient and regression diagnostic checks. Presentation 2 integration remains pending. Arya will review evidence and add probability reasoning.
 4. **Pending.** Integrate recommendations, limitations and the 500-word summary. Review both rubrics, verify clean execution, rehearse and compare the submission with the approved GitHub version.
 
 Use the [team repository](https://github.com/shainaulakh/Data_Analysis_Presentation1) as the primary hub. Coordinate a single notebook editor per handover. Each contributor should record their own work and reviews. Check remote changes before editing. Keep both CSVs and earlier submissions unchanged.
