@@ -1,4 +1,4 @@
-﻿
+
 # Capital Bikeshare Demand Analysis and Prediction
 
 ## PROG8431 – Data Analysis, Mathematics, Modeling and Algorithms
@@ -293,7 +293,6 @@ source .venv/bin/activate
 ### Step 6 – Install Dependencies
 
 ```bash
-python -m pip install --upgrade pip
 python -m pip install -r requirements.txt
 ```
 
@@ -306,10 +305,10 @@ python -m pip install pandas numpy matplotlib matplotlib-venn scipy scikit-learn
 ### Step 7 – Configure the Jupyter Kernel
 
 ```bash
-python -m ipykernel install --user --name bikeshare --display-name "Python (Bikeshare)"
+python -m ipykernel install --user --name group7_final --display-name "Python (Group 7 Final Project)"
 ```
 
-Select `Python (Bikeshare)` or the project virtual environment as the notebook kernel.
+Select `Python (Group 7 Final Project)` for the integrated final project notebook. The verified local setup used Python 3.12.10.
 
 ### Step 8 – Run the Notebooks
 
