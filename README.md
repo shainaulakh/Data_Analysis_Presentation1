@@ -9,7 +9,11 @@
 ![Jupyter](https://img.shields.io/badge/Jupyter-F37626?logo=jupyter&logoColor=white)
 ![Scikit-learn](https://img.shields.io/badge/Scikit--learn-F7931E?logo=scikit-learn&logoColor=white)
 ![Pandas](https://img.shields.io/badge/Pandas-150458?logo=pandas&logoColor=white)
-![Status](https://img.shields.io/badge/Status-Completed-brightgreen)
+## Final notebook
+
+[Open the integrated notebook](src/Final_Project/Group_7_Bike_Sharing_Final_Project.ipynb) · [Presentation Guide](src/Final_Project/Group_7_Bike_Sharing_Final_Project.ipynb#presentation-guide) · [Reproduction notes](src/Final_Project/TEAM_HANDOVER.md)
+
+The notebook contains the full analysis in Sections 1–20 and a timed guide with saved charts immediately afterward. If the viewer ignores the fragment link, use the notebook contents or search for “Presentation Guide”. The guide reserves 4:30 per speaker and 1:30 for transitions and timing adjustments.
 
 ---
 
@@ -19,12 +23,13 @@
 |---|---|
 | Sukhchain Singh | 9111541 |
 | Preethi Vasudevan Nair | 9125985 |
-| Arya Patel | 9084843 |
+| Arya Vinodbhai Patel | 9084843 |
 
 ---
 
 ## Table of Contents
 
+- [Final notebook](#final-notebook)
 - [Project Overview](#project-overview)
 - [Research Questions](#research-questions)
 - [Datasets](#datasets)
@@ -51,7 +56,7 @@ This project analyzes daily Capital Bikeshare rental demand in Washington, D.C.,
 
 The main objective is to understand how temperature, season, weather conditions and calendar variables are associated with daily bike rental demand.
 
-The project is divided into four major components:
+The final notebook integrates these four earlier assignments with chronological forecasting, weather feature screening, PCA, model diagnostics and probability analysis.
 
 | Component | Methodology | Objective |
 |---|---|---|
@@ -70,7 +75,7 @@ Each record represents one day of bike-sharing activity rather than an individua
 
 ### Overall Research Question
 
-How are temperature and season associated with daily Capital Bikeshare rental demand?
+How can historical weather, calendar and time patterns help us understand, group and predict daily bicycle rental demand to support better operational planning?
 
 ### Statistical Analysis
 
@@ -184,6 +189,8 @@ Data_Analysis_Presentation1/
 │   └── open_meteo_weather.csv
 │
 ├── src/
+│   ├── Final_Project/
+│   │   └── Group_7_Bike_Sharing_Final_Project.ipynb
 │   ├── Group_7_Bike_Sharing_Presentation.ipynb
 │   │
 │   ├── Workshop_B_KMeans/
@@ -204,6 +211,7 @@ Data_Analysis_Presentation1/
 
 | Notebook | Description |
 |---|---|
+| [Final notebook](src/Final_Project/Group_7_Bike_Sharing_Final_Project.ipynb) | Full analysis and presentation guide |
 | [Presentation 1](src/Group_7_Bike_Sharing_Presentation.ipynb) | Statistical analysis and seasonal comparison |
 | [Workshop B](src/Workshop_B_KMeans/Group_7_Workshop_B_KMeans.ipynb) | K-Means clustering |
 | [Workshop C](src/Workshop_C/Group_7_Bike_Sharing_Workshop_C.ipynb) | Simple and multiple linear regression |
@@ -238,7 +246,7 @@ Data_Analysis_Presentation1/
 
 Ensure the following software is installed:
 
-- Python 3
+- Conda with Python 3.13 available
 - Git
 - Visual Studio Code
 - Python extension for Visual Studio Code
@@ -264,71 +272,13 @@ cd Data_Analysis_Presentation1
 code .
 ```
 
-### Step 4 – Create a Virtual Environment
+### Step 4 – Select the project environment
 
-```bash
-python -m venv .venv
-```
+Use the [tested Conda setup](src/Final_Project/TEAM_HANDOVER.md#current-environment-and-reproduction) to create `group7_final` if needed. The final verification used Python 3.13.18. The root requirements file records a broader historical environment.
 
-### Step 5 – Activate the Virtual Environment
+### Step 5 – Run or present
 
-Windows:
-
-```bash
-.venv\Scripts\activate
-```
-
-Windows PowerShell:
-
-```powershell
-.\.venv\Scripts\Activate.ps1
-```
-
-macOS or Linux:
-
-```bash
-source .venv/bin/activate
-```
-
-### Step 6 – Install Dependencies
-
-```bash
-python -m pip install -r requirements.txt
-```
-
-If the complete pinned environment is incompatible with the selected platform or Python version, install the main notebook dependencies directly:
-
-```bash
-python -m pip install pandas numpy matplotlib matplotlib-venn scipy scikit-learn statsmodels jinja2 seaborn ipython ipykernel
-```
-
-### Step 7 – Configure the Jupyter Kernel
-
-```bash
-python -m ipykernel install --user --name group7_final --display-name "Python (Group 7 Final Project)"
-```
-
-Select `Python (Group 7 Final Project)` for the integrated final project notebook. The verified local setup used Python 3.12.10.
-
-### Step 8 – Run the Notebooks
-
-The recommended execution order is:
-
-1. Presentation 1 – Statistical Analysis
-2. Workshop B – K-Means Clustering
-3. Workshop C – Regression Analysis
-4. Presentation 2 – Binary Classification
-
-Each notebook can also be executed independently with its required datasets and dependencies.
-
-Restart the kernel and run all cells from top to bottom.
-
-### Alternative – JupyterLab
-
-```bash
-python -m pip install jupyterlab
-jupyter lab
-```
+Open the [final notebook](src/Final_Project/Group_7_Bike_Sharing_Final_Project.ipynb) and select **Python (Group 7 Final Project)**. Restart and run all cells from the repository root or notebook directory to reproduce the analysis. For class, navigate directly to the saved guide after Section 20. The four earlier notebooks remain independent references.
 
 ---
 
@@ -354,7 +304,7 @@ The main preparation activities include:
 
 All 731 daily records are retained.
 
-The statistical notebook converts normalized temperature into Celsius and humidity into percentages where appropriate.
+The integrated notebook keeps normalized temperature and fractional humidity. The earlier Celsius conversion is unverified for daily averages.
 
 The clustering notebook retains temperature on its original normalized scale before standardization.
 
@@ -484,7 +434,7 @@ The following visualizations are included:
 - Average rental demand by season.
 - Winter and Summer histograms.
 - QQ-plot.
-- Venn diagram comparing warm days above 20°C and high-demand days above 5,000 rentals.
+- The final Venn diagram uses normalized temperature above 0.50 and more than 5,000 rentals. Of 364 days above the temperature cutoff, 208 exceeded 5,000 rentals.
 
 ### Statistical Analysis Conclusion
 
@@ -1167,4 +1117,30 @@ Although Logistic Regression performs better overall, Gaussian Naïve Bayes may 
 
 - When identifying as many high-demand days as possible is the main priority.
 - When reducing false negatives is more important than reducing false positives.
-- When a simple probabil
+- When the cost of missing a busy day exceeds 18 false alerts under the illustrative test-set cost comparison.
+
+## Practical Business Insights
+
+Plan seasonal maintenance around quieter periods. Use recent rentals for daily staffing, then check weather, service interruptions and local events before acting.
+
+## Project Limitations
+
+The records cover one city in 2011–2012. Calendar dependence limits inference. Random holdouts with observed weather measure historical prediction. The chronological rolling forecasts and the fixed 30-day experiment have different information and horizons.
+
+## Future Improvements
+
+Evaluate repeated forecast origins on recent data using weather forecasts available at the time. Check operating costs and station-level constraints.
+
+## Troubleshooting
+
+Check the kernel and package versions in Section 3. Keep both CSVs under the repository data directory. Use a local notebook viewer if GitHub cannot display a large notebook.
+
+## Final Conclusion
+
+Summer and winter demand differed in the observed period. Combining calendar and weather variables reduced historical rental prediction errors against both single-variable baselines. Section 19 summarizes the evidence and limits.
+
+## References
+
+- Hadi Fanaee-T, [Bike Sharing](https://doi.org/10.24432/C5W894), UCI Machine Learning Repository.
+- [Open-Meteo historical weather data](https://open-meteo.com/en/docs/historical-weather-api).
+- [Section 20 of the integrated notebook](src/Final_Project/Group_7_Bike_Sharing_Final_Project.ipynb#section-20) includes methods and software references.
